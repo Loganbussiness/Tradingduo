@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trading Duo
+
+A Duolingo-style gamified trading education platform built with Next.js, TypeScript, PostgreSQL, and NextAuth.js.
+
+## Features
+
+- **Gamified Learning**: XP system, streaks, levels, and achievements
+- **Interactive Lessons**: Structured content with quizzes for each lesson
+- **Progress Tracking**: Track your learning journey and completed lessons
+- **Leaderboard**: Compete with other learners
+- **User Profiles**: View your stats and earned achievements
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+
+## Tech Stack
+
+- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: NextAuth.js with credentials provider
+- **Deployment**: Vercel (recommended)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- PostgreSQL database (local or cloud)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd trading-duo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env` with your database URL and NextAuth secret:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/trading_duo?schema=public"
+NEXTAUTH_SECRET="your-secret-key-here"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-## Learn More
+Generate a secure NEXTAUTH_SECRET:
+```bash
+openssl rand -base64 32
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Set up the database:
+```bash
+npm run db:push
+npm run db:seed
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Run the development server:
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+## Database Schema
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The application uses the following main models:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **User**: User accounts with gamification stats (XP, streak, level, hearts)
+- **Lesson**: Trading lessons with content and categories
+- **Quiz**: Quizzes for each lesson
+- **LessonProgress**: Track user progress through lessons
+- **QuizAttempt**: Record quiz attempts and results
+- **Achievement**: Gamification achievements
+- **UserAchievement**: Track earned achievements
+- **DailyProgress**: Track daily learning activity
+
+## API Routes
+
+- `POST /api/auth/register` - Register new user
+- `GET/POST /api/auth/[...nextauth]` - NextAuth authentication
+- `GET /api/lessons` - Get all lessons with user progress
+- `GET /api/lessons/[id]` - Get specific lesson with quiz
+- `POST /api/lessons/[id]/quiz` - Submit quiz answer
+- `POST /api/lessons/[id]/complete` - Mark lesson as complete
+- `GET /api/leaderboard` - Get top users by XP
+- `GET /api/profile` - Get user profile with achievements
+
+## Pages
+
+- `/` - Dashboard with learning path
+- `/auth/signin` - Sign in page
+- `/auth/signup` - Sign up page
+- `/lesson/[id]` - Lesson view with quiz
+- `/practice` - Practice mode (coming soon)
+- `/leaderboard` - Leaderboard
+- `/profile` - User profile with achievements
+
+## Development
+
+### Database Commands
+
+```bash
+# Push schema changes to database
+npm run db:push
+
+# Seed database with initial data
+npm run db:seed
+
+# Generate Prisma client
+npx prisma generate
+```
+
+### Building for Production
+
+```bash
+npm run build
+npm start
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Add environment variables in Vercel dashboard:
+   - `DATABASE_URL` - Your PostgreSQL connection string
+   - `NEXTAUTH_SECRET` - Generate with `openssl rand -base64 32`
+   - `NEXTAUTH_URL` - Your Vercel domain
+4. Deploy!
+
+For production database, consider using:
+- Supabase (free tier available)
+- Neon (serverless PostgreSQL)
+- Railway
+- AWS RDS
+
+## License
+
+MIT
