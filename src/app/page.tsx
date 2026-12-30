@@ -84,20 +84,23 @@ export default function HomePage() {
     strategy: 'bg-green-500',
   }
 
-  // Calculate which lessons should be visible (first 3 uncompleted or next in line)
+  // Calculate lock status for each lesson
   const sortedLessons = [...lessons].sort((a, b) => a.order - b.order)
   const completedLessons = sortedLessons.filter((l) => l.completed)
-  const nextUncompletedLesson = sortedLessons.find((l) => !l.completed)
 
-  // Show: all completed lessons + up to 3 next uncompleted lessons
-  const visibleLessons = sortedLessons.filter((lesson) => {
+  // A lesson is unlocked if all previous lessons are completed
+  const isLessonUnlocked = (lesson: Lesson) => {
     if (lesson.completed) return true
-    // Show up to 3 lessons after the last completed one
-    const lastCompletedOrder = completedLessons.length > 0
-      ? Math.max(...completedLessons.map((l) => l.order))
-      : 0
-    return lesson.order <= lastCompletedOrder + 3
-  })
+    const previousLessons = sortedLessons.filter((l) => l.order < lesson.order)
+    return previousLessons.every((l) => l.completed)
+  }
+
+  // Calculate how many lessons need to be completed to unlock
+  const getLessonsToComplete = (lesson: Lesson) => {
+    const previousLessons = sortedLessons.filter((l) => l.order < lesson.order)
+    const incompletePrevious = previousLessons.filter((l) => !l.completed)
+    return incompletePrevious.length
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -158,67 +161,83 @@ export default function HomePage() {
           <h2 className="text-xl font-bold text-gray-900 mb-6">Your Learning Path</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleLessons.map((lesson, index) => (
-              <button
-                key={lesson.id}
-                onClick={() => router.push(`/lesson/${lesson.id}`)}
-                className={`text-left p-6 rounded-xl border-2 transition-all hover:shadow-lg relative ${
-                  lesson.completed
-                    ? 'bg-green-50 border-green-500'
-                    : !lesson.completed && index === completedLessons.length
-                    ? 'bg-white border-green-400 ring-4 ring-green-100'
-                    : 'bg-white border-gray-200 hover:border-green-300'
-                }`}
-              >
-                {/* Lesson number badge */}
-                <div className="absolute -top-3 -left-3 w-8 h-8 bg-gray-900 text-white rounded-full flex items-center justify-center font-bold text-sm">
-                  {lesson.order}
-                </div>
+            {sortedLessons.map((lesson) => {
+              const isUnlocked = isLessonUnlocked(lesson)
+              const lessonsToComplete = getLessonsToComplete(lesson)
+              const isCurrent = !lesson.completed && isUnlocked
 
-                <div className="flex items-start justify-between mb-3">
-                  <div
-                    className={`w-12 h-12 ${categoryColors[lesson.category]} rounded-lg flex items-center justify-center text-white text-xl`}
-                  >
-                    {categoryIcons[lesson.category]}
+              return (
+                <button
+                  key={lesson.id}
+                  onClick={() => isUnlocked && router.push(`/lesson/${lesson.id}`)}
+                  disabled={!isUnlocked}
+                  className={`text-left p-6 rounded-xl border-2 transition-all relative ${
+                    lesson.completed
+                      ? 'bg-green-50 border-green-500'
+                      : isCurrent
+                      ? 'bg-white border-green-400 ring-4 ring-green-100'
+                      : isUnlocked
+                      ? 'bg-white border-gray-200 hover:border-green-300'
+                      : 'bg-gray-100 border-gray-300 opacity-60 cursor-not-allowed'
+                  }`}
+                >
+                  {/* Lesson number badge */}
+                  <div className={`absolute -top-3 -left-3 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
+                    lesson.completed ? 'bg-green-500 text-white' : isCurrent ? 'bg-green-400 text-white' : 'bg-gray-400 text-white'
+                  }`}>
+                    {lesson.order}
                   </div>
-                  {lesson.completed && (
-                    <span className="text-green-500 text-2xl">✓</span>
+
+                  {/* Lock icon for locked lessons */}
+                  {!isUnlocked && (
+                    <div className="absolute top-3 right-3 text-2xl">🔒</div>
                   )}
-                </div>
 
-                <h3 className="font-semibold text-gray-900 mb-2">{lesson.title}</h3>
-                <p className="text-sm text-gray-600 mb-3">{lesson.description}</p>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <div className="flex space-x-1">
-                      {[...Array(lesson.difficulty)].map((_, i) => (
-                        <span key={i} className="text-yellow-400">★</span>
-                      ))}
+                  <div className="flex items-start justify-between mb-3">
+                    <div
+                      className={`w-12 h-12 ${categoryColors[lesson.category]} rounded-lg flex items-center justify-center text-white text-xl ${
+                        !isUnlocked ? 'opacity-50' : ''
+                      }`}
+                    >
+                      {categoryIcons[lesson.category]}
                     </div>
-                    <span className="text-xs text-gray-500">Difficulty {lesson.difficulty}</span>
+                    {lesson.completed && (
+                      <span className="text-green-500 text-2xl">✓</span>
+                    )}
                   </div>
-                  <span className="text-xs text-gray-500 capitalize">{lesson.category}</span>
-                </div>
 
-                {/* Current lesson indicator */}
-                {!lesson.completed && index === completedLessons.length && (
-                  <div className="mt-3 text-xs font-semibold text-green-600 bg-green-100 px-2 py-1 rounded inline-block">
-                    Current Lesson
+                  <h3 className={`font-semibold mb-2 ${!isUnlocked ? 'text-gray-500' : 'text-gray-900'}`}>{lesson.title}</h3>
+                  <p className={`text-sm mb-3 ${!isUnlocked ? 'text-gray-400' : 'text-gray-600'}`}>{lesson.description}</p>
+
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <div className="flex space-x-1">
+                        {[...Array(lesson.difficulty)].map((_, i) => (
+                          <span key={i} className={isUnlocked ? 'text-yellow-400' : 'text-gray-300'}>★</span>
+                        ))}
+                      </div>
+                      <span className={`text-xs ${isUnlocked ? 'text-gray-500' : 'text-gray-400'}`}>Difficulty {lesson.difficulty}</span>
+                    </div>
+                    <span className={`text-xs capitalize ${isUnlocked ? 'text-gray-500' : 'text-gray-400'}`}>{lesson.category}</span>
                   </div>
-                )}
-              </button>
-            ))}
+
+                  {/* Current lesson indicator */}
+                  {isCurrent && (
+                    <div className="mt-3 text-xs font-semibold text-green-600 bg-green-100 px-2 py-1 rounded inline-block">
+                      Current Lesson
+                    </div>
+                  )}
+
+                  {/* Lock message */}
+                  {!isUnlocked && lessonsToComplete > 0 && (
+                    <div className="mt-3 text-xs font-semibold text-gray-500 bg-gray-200 px-2 py-1 rounded inline-block">
+                      Complete {lessonsToComplete} more lesson{lessonsToComplete > 1 ? 's' : ''} to unlock
+                    </div>
+                  )}
+                </button>
+              )
+            })}
           </div>
-
-          {/* More lessons indicator */}
-          {lessons.length > visibleLessons.length && (
-            <div className="mt-8 text-center">
-              <p className="text-gray-500">
-                Complete more lessons to unlock {lessons.length - visibleLessons.length} more lessons
-              </p>
-            </div>
-          )}
         </div>
       </main>
     </div>
