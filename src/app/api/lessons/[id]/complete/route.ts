@@ -5,10 +5,11 @@ import { prisma } from '@/lib/prisma'
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
+    const { id } = await params
 
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -19,7 +20,7 @@ export async function POST(
       where: {
         userId_lessonId: {
           userId: session.user.id,
-          lessonId: params.id,
+          lessonId: id,
         },
       },
       update: {
@@ -28,7 +29,7 @@ export async function POST(
       },
       create: {
         userId: session.user.id,
-        lessonId: params.id,
+        lessonId: id,
         completed: true,
         completedAt: new Date(),
       },
