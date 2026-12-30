@@ -213,19 +213,6 @@ function LessonPageContent() {
         {/* Quiz */}
         {currentStep === 'quiz' && quizzes.length > 0 && (
           <div className="space-y-6">
-            {/* Quiz Progress */}
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-medium text-gray-600">
-                Question {currentQuizIndex + 1} of {quizzes.length}
-              </span>
-              <div className="w-1/2 bg-gray-200 rounded-full h-2">
-                <div
-                  className="bg-green-500 h-2 rounded-full transition-all"
-                  style={{ width: `${((currentQuizIndex + 1) / quizzes.length) * 100}%` }}
-                />
-              </div>
-            </div>
-
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Quiz Time!</h2>
               <p className="text-lg text-gray-700">{quizzes[currentQuizIndex].question}</p>
