@@ -3,6 +3,15 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
+  // Clear existing data to prevent duplicates
+  await prisma.quizAttempt.deleteMany()
+  await prisma.quiz.deleteMany()
+  await prisma.lessonProgress.deleteMany()
+  await prisma.lessonPrerequisite.deleteMany()
+  await prisma.lesson.deleteMany()
+  await prisma.userAchievement.deleteMany()
+  await prisma.achievement.deleteMany()
+
   // Create achievements
   const achievements = await Promise.all([
     prisma.achievement.create({
