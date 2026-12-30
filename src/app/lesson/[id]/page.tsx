@@ -7,7 +7,12 @@ import { Header } from '@/components/Header'
 import { Suspense } from 'react'
 
 interface LessonContent {
-  sections: Array<{
+  pages: Array<{
+    title: string
+    content: string
+    image: string
+  }>
+  sections?: Array<{
     type: 'text' | 'example' | 'key-point'
     title: string
     content: string
@@ -32,6 +37,7 @@ function LessonPageContent() {
   const [quizzes, setQuizzes] = useState<Quiz[]>([])
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0)
   const [currentStep, setCurrentStep] = useState<'lesson' | 'quiz'>('lesson')
+  const [currentPageIndex, setCurrentPageIndex] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
   const [showResult, setShowResult] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -44,6 +50,11 @@ function LessonPageContent() {
 
   useEffect(() => {
     if (session && lessonId) {
+      setCurrentPageIndex(0)
+      setCurrentQuizIndex(0)
+      setCurrentStep('lesson')
+      setSelectedAnswer(null)
+      setShowResult(false)
       fetchLesson()
     }
   }, [session, lessonId])
@@ -127,13 +138,20 @@ function LessonPageContent() {
               {currentStep === 'lesson' ? 'Lesson' : 'Quiz'}
             </span>
             <span className="text-sm font-medium text-gray-600">
-              {currentStep === 'lesson' ? 'Step 1 of 2' : 'Step 2 of 2'}
+              {currentStep === 'lesson' 
+                ? `Page ${currentPageIndex + 1} of ${lesson.content.pages?.length || 1}`
+                : `Question ${currentQuizIndex + 1} of ${quizzes.length}`
+              }
             </span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div
               className="bg-green-500 h-2 rounded-full transition-all"
-              style={{ width: currentStep === 'lesson' ? '50%' : '100%' }}
+              style={{ 
+                width: currentStep === 'lesson' 
+                  ? `${((currentPageIndex + 1) / (lesson.content.pages?.length || 1)) * 100}%`
+                  : `${((currentQuizIndex + 1) / quizzes.length) * 100}%`
+              }}
             />
           </div>
         </div>
@@ -146,28 +164,49 @@ function LessonPageContent() {
               <p className="text-gray-600">{lesson.description}</p>
             </div>
 
-            {content.sections.map((section, index) => (
-              <div
-                key={index}
-                className={`p-6 rounded-xl border-2 ${
-                  section.type === 'key-point'
-                    ? 'bg-yellow-50 border-yellow-300'
-                    : section.type === 'example'
-                    ? 'bg-blue-50 border-blue-300'
-                    : 'bg-white border-gray-200'
-                }`}
-              >
-                <h3 className="font-semibold text-gray-900 mb-2">{section.title}</h3>
-                <p className="text-gray-700">{section.content}</p>
+            {lesson.content.pages && lesson.content.pages.length > 0 ? (
+              <div className="p-8 bg-white rounded-xl border-2 border-gray-200">
+                <div className="text-center mb-6">
+                  <span className="text-6xl">{lesson.content.pages[currentPageIndex].image}</span>
+                </div>
+                <h2 className="text-2xl font-bold text-gray-900 mb-4 text-center">
+                  {lesson.content.pages[currentPageIndex].title}
+                </h2>
+                <p className="text-lg text-gray-700 text-center leading-relaxed">
+                  {lesson.content.pages[currentPageIndex].content}
+                </p>
               </div>
-            ))}
+            ) : (
+              <div className="p-8 bg-white rounded-xl border-2 border-gray-200">
+                <p className="text-gray-600 text-center">Lesson content coming soon...</p>
+              </div>
+            )}
 
-            <button
-              onClick={() => setCurrentStep('quiz')}
-              className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-xl transition"
-            >
-              Continue to Quiz
-            </button>
+            <div className="flex justify-between">
+              <button
+                onClick={() => currentPageIndex > 0 && setCurrentPageIndex(currentPageIndex - 1)}
+                disabled={currentPageIndex === 0}
+                className="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Back
+              </button>
+
+              {currentPageIndex < (lesson.content.pages?.length || 1) - 1 ? (
+                <button
+                  onClick={() => setCurrentPageIndex(currentPageIndex + 1)}
+                  className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition"
+                >
+                  Next
+                </button>
+              ) : (
+                <button
+                  onClick={() => setCurrentStep('quiz')}
+                  className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition"
+                >
+                  Start Quiz
+                </button>
+              )}
+            </div>
           </div>
         )}
 

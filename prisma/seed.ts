@@ -63,7 +63,7 @@ async function main() {
 
   console.log('Created achievements:', achievements.length)
 
-  // Create lessons with expanded content
+  // Create lessons with multiple pages (like Duolingo)
   const lessons = await Promise.all([
     // Basics Category
     prisma.lesson.create({
@@ -74,36 +74,36 @@ async function main() {
         difficulty: 1,
         order: 1,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
-              title: 'Introduction to Stocks',
-              content: 'A stock represents a share in the ownership of a company. When you buy a stock, you become a partial owner of that company. Companies issue stocks to raise money for growth and operations.',
+              title: 'What is a Stock?',
+              content: 'A stock represents a share in the ownership of a company. When you buy a stock, you become a partial owner of that company.',
+              image: '📈',
             },
             {
-              type: 'text',
-              title: 'Why Do Companies Issue Stocks?',
-              content: 'Companies issue stocks to raise capital without taking on debt. This money can be used for expansion, research, hiring, or other business needs. In return, investors get ownership stakes and potential profits.',
+              title: 'Why Companies Issue Stocks',
+              content: 'Companies issue stocks to raise money for growth without taking on debt. This money can be used for expansion, research, hiring, or other business needs.',
+              image: '💰',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'If you buy 1 share of Apple stock, you own a tiny fraction of Apple Inc. If Apple makes money and grows, your share value increases. You may also receive dividends (profit sharing).',
+              title: 'Your Ownership Stake',
+              content: 'If you buy Apple stock, you own a tiny fraction of Apple Inc. You may receive dividends (profit sharing) if the company pays them.',
+              image: '🏢',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Stocks can increase or decrease in value based on company performance, market conditions, and investor sentiment. Past performance doesn\'t guarantee future results.',
-            },
-            {
-              type: 'text',
               title: 'Types of Stocks',
-              content: 'Common stocks give voting rights and potential dividends. Preferred stocks have priority for dividends but usually no voting rights. Growth stocks reinvest profits for expansion, while dividend stocks pay out profits to shareholders.',
+              content: 'Common stocks give voting rights. Preferred stocks have priority for dividends. Growth stocks reinvest profits, while dividend stocks pay out profits.',
+              image: '📊',
             },
             {
-              type: 'key-point',
               title: 'Risk vs Reward',
-              content: 'Stocks offer higher potential returns than savings accounts or bonds, but also come with higher risk. You can lose money if the stock price drops or the company fails.',
+              content: 'Stocks offer higher potential returns than savings accounts, but also come with higher risk. You can lose money if the stock price drops.',
+              image: '⚖️',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Stocks represent ownership in a company. They offer growth potential but come with risk. Never invest more than you can afford to lose.',
+              image: '🎯',
             },
           ],
         },
@@ -117,36 +117,36 @@ async function main() {
         difficulty: 1,
         order: 2,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'Regular Trading Hours',
-              content: 'The US stock market (NYSE and NASDAQ) is open Monday through Friday, 9:30 AM to 4:00 PM Eastern Time. This is when most trading volume occurs and prices are most liquid.',
+              content: 'The US stock market is open Monday through Friday, 9:30 AM to 4:00 PM Eastern Time. This is when most trading volume occurs.',
+              image: '🕐',
             },
             {
-              type: 'text',
               title: 'Pre-Market Trading',
-              content: 'Pre-market trading occurs before regular hours, typically from 4:00 AM to 9:30 AM ET. Volume is lower, spreads are wider, and prices can be more volatile. Not all brokers support pre-market trading.',
+              content: 'Pre-market runs from 4:00 AM to 9:30 AM ET. Volume is lower and prices can be more volatile during this time.',
+              image: '🌅',
             },
             {
-              type: 'text',
               title: 'After-Hours Trading',
-              content: 'After-hours trading runs from 4:00 PM to 8:00 PM ET. Like pre-market, it has lower volume and higher volatility. Important news often breaks during this time, causing significant price moves.',
+              content: 'After-hours runs from 4:00 PM to 8:00 PM ET. Important news often breaks during this time, causing big price moves.',
+              image: '🌙',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Pre-market and after-hours trading exist but have lower volume and higher volatility. Beginner traders should stick to regular hours initially.',
-            },
-            {
-              type: 'text',
               title: 'Market Holidays',
-              content: 'The stock market is closed on major holidays like New Year\'s Day, Independence Day, Thanksgiving, and Christmas. Always check the calendar before planning trades.',
+              content: 'The market is closed on major holidays like New Year\'s Day, Independence Day, Thanksgiving, and Christmas.',
+              image: '🎄',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'If a company announces earnings after the close at 4:30 PM, the stock may move dramatically in after-hours trading. This gap may or may not hold when regular trading opens the next day.',
+              title: 'Why Stick to Regular Hours?',
+              content: 'Pre-market and after-hours have lower volume and higher volatility. Beginners should trade during regular hours.',
+              image: '⚠️',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Trade during regular hours (9:30 AM - 4:00 PM ET) for the best liquidity and price discovery.',
+              image: '🎯',
             },
           ],
         },
@@ -160,36 +160,36 @@ async function main() {
         difficulty: 2,
         order: 3,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'Market Orders',
-              content: 'A market order executes immediately at the current market price. It guarantees execution but not price. Use when speed is more important than getting a specific price.',
+              content: 'A market order executes immediately at the current market price. It guarantees execution but not price.',
+              image: '⚡',
             },
             {
-              type: 'text',
               title: 'Limit Orders',
-              content: 'A limit order only executes at a specific price or better. It guarantees price but not execution. Use when you want to control the price you pay or receive.',
+              content: 'A limit order only executes at a specific price or better. It guarantees price but not execution.',
+              image: '🎚',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'If you set a limit buy order at $50, it will only execute if the price drops to $50 or below. If the stock never reaches $50, your order won\'t fill.',
-            },
-            {
-              type: 'text',
               title: 'Stop Orders',
-              content: 'A stop order becomes a market order when a specified price is reached. Stop-loss orders protect against losses, while stop-limit orders combine stop and limit features.',
+              content: 'A stop order becomes a market order when a specified price is reached. Stop-loss orders protect against losses.',
+              image: '🛑',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Market orders can have slippage (you might get a worse price than expected). Limit orders avoid slippage but may not fill if the price never reaches your target.',
-            },
-            {
-              type: 'text',
               title: 'Order Duration',
-              content: 'Day orders expire at the end of the trading day. Good-til-canceled (GTC) orders remain active until filled or cancelled. Fill-or-kill (FOK) orders must execute immediately and completely or be cancelled.',
+              content: 'Day orders expire at end of day. GTC orders remain active until filled. FOK orders must execute immediately or cancel.',
+              image: '⏰',
+            },
+            {
+              title: 'Market Order Example',
+              content: 'You buy at market price - you get filled immediately but might get a worse price due to slippage.',
+              image: '📉',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Market orders guarantee execution, limit orders guarantee price. Choose based on your priority.',
+              image: '🎯',
             },
           ],
         },
@@ -205,36 +205,36 @@ async function main() {
         difficulty: 2,
         order: 4,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'Candlestick Basics',
-              content: 'Each candlestick shows the open, high, low, and close price for a time period. The body shows the range between open and close, while wicks show the high and low.',
+              content: 'Each candlestick shows the open, high, low, and close price. The body shows the range between open and close.',
+              image: '🕯️',
             },
             {
-              type: 'key-point',
-              title: 'Green Candle',
-              content: 'Price closed higher than it opened (bullish). The bottom of the body is the open, top is the close.',
+              title: 'Green Candles',
+              content: 'Green means price closed higher than it opened (bullish). The bottom is the open, top is the close.',
+              image: '🟢',
             },
             {
-              type: 'key-point',
-              title: 'Red Candle',
-              content: 'Price closed lower than it opened (bearish). The top of the body is the open, bottom is the close.',
+              title: 'Red Candles',
+              content: 'Red means price closed lower than it opened (bearish). The top is the open, bottom is the close.',
+              image: '🔴',
             },
             {
-              type: 'text',
               title: 'Reading Price Action',
-              content: 'Long candles indicate strong momentum. Short candles indicate consolidation or indecision. Long wicks show rejection of prices at those levels.',
+              content: 'Long candles show strong momentum. Short candles show indecision. Long wicks show price rejection.',
+              image: '📊',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'A candle with a small body and long lower wick suggests buyers stepped in at lower prices and pushed the price back up - this is called a bullish rejection candle.',
+              title: 'Chart Patterns',
+              content: 'Dojis, hammers, and engulfing candles can signal potential reversals. Always confirm with other indicators.',
+              image: '🔍',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Chart patterns like dojis, hammers, and engulfing candles can signal potential reversals. Always combine with other indicators for confirmation.',
+              title: 'Key Takeaway',
+              content: 'Candlesticks tell the story of price action. Learn to read them to understand market sentiment.',
+              image: '🎯',
             },
           ],
         },
@@ -248,36 +248,36 @@ async function main() {
         difficulty: 3,
         order: 5,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'What are Moving Averages?',
-              content: 'Moving averages smooth out price data to identify trends. They calculate the average price over a specified period, updating as new data comes in.',
+              content: 'Moving averages smooth out price data to identify trends by calculating average prices over time.',
+              image: '📈',
             },
             {
-              type: 'text',
               title: 'Simple Moving Average (SMA)',
-              content: 'SMA gives equal weight to all periods in the calculation. A 50-day SMA averages the last 50 closing prices. It\'s reliable but slower to react to recent price changes.',
+              content: 'SMA gives equal weight to all periods. A 50-day SMA averages the last 50 closing prices.',
+              image: '📊',
             },
             {
-              type: 'text',
               title: 'Exponential Moving Average (EMA)',
-              content: 'EMA gives more weight to recent prices, making it faster to react to price changes. It\'s preferred by short-term traders who want quicker signals.',
+              content: 'EMA gives more weight to recent prices, making it faster to react to price changes.',
+              image: '⚡',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'In an uptrend, the 50-day EMA will be above the 50-day SMA because recent higher prices pull the EMA up faster. When price crosses below the SMA, it may signal a trend change.',
+              title: 'Golden Cross',
+              content: 'When a shorter MA crosses above a longer MA, it signals a bullish trend (golden cross).',
+              image: '✨',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Common periods: 20-day for short-term, 50-day for medium-term, 200-day for long-term trends. Use multiple MAs together for confirmation.',
+              title: 'Death Cross',
+              content: 'When a shorter MA crosses below a longer MA, it signals a bearish trend (death cross).',
+              image: '💀',
             },
             {
-              type: 'text',
-              title: 'Golden Cross and Death Cross',
-              content: 'When a shorter MA crosses above a longer MA, it\'s called a golden cross (bullish). When it crosses below, it\'s a death cross (bearish). These are major trend signals.',
+              title: 'Key Takeaway',
+              content: 'Use multiple MAs together (20, 50, 200-day) for trend confirmation and signals.',
+              image: '🎯',
             },
           ],
         },
@@ -291,36 +291,36 @@ async function main() {
         difficulty: 3,
         order: 6,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'What is Support?',
-              content: 'Support is a price level where buying pressure is strong enough to prevent further decline. It\'s like a floor - price bounces off it multiple times as buyers step in.',
+              content: 'Support is a price level where buying pressure prevents further decline. It acts like a floor.',
+              image: '🛡️',
             },
             {
-              type: 'text',
               title: 'What is Resistance?',
-              content: 'Resistance is a price level where selling pressure is strong enough to prevent further advance. It\'s like a ceiling - price struggles to break through as sellers emerge.',
+              content: 'Resistance is a price level where selling pressure prevents further advance. It acts like a ceiling.',
+              image: '🚧',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'If a stock has bounced off $100 three times in the past month, $100 is a strong support level. Traders will look to buy near $100 with a stop loss just below it.',
+              title: 'Role Reversal',
+              content: 'When support breaks, it often becomes resistance. When resistance breaks, it often becomes support.',
+              image: '🔄',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'The more times a level is tested, the stronger it becomes. But once a level breaks, it often reverses role - support becomes resistance and vice versa.',
+              title: 'Trading These Levels',
+              content: 'Buy near support with stop below it. Sell near resistance with stop above it.',
+              image: '💰',
             },
             {
-              type: 'text',
-              title: 'Trading Support and Resistance',
-              content: 'Buy near support with stop loss below it. Sell near resistance with stop loss above it. Breakouts occur when price pushes through these levels with strong volume.',
-            },
-            {
-              type: 'key-point',
               title: 'False Breakouts',
-              content: 'Watch for false breakouts where price briefly breaks a level then reverses. This often traps traders on the wrong side. Wait for confirmation before entering breakout trades.',
+              content: 'Watch for false breakouts where price briefly breaks a level then reverses, trapping traders.',
+              image: '⚠️',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Support and resistance are key levels where price reacts. Use them for entries and exits.',
+              image: '🎯',
             },
           ],
         },
@@ -336,36 +336,36 @@ async function main() {
         difficulty: 2,
         order: 7,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'The 1-2% Rule',
-              content: 'Never risk more than 1-2% of your account on a single trade. This ensures you can survive a string of losses without wiping out your account.',
+              content: 'Never risk more than 1-2% of your account on a single trade. This ensures you can survive losing streaks.',
+              image: '📏',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'With a $10,000 account, risking 1% means you can lose $100 on a trade. If your stop loss is $2 away from entry, you can buy 50 shares ($100 ÷ $2 = 50).',
+              title: 'Example Calculation',
+              content: 'With a $10,000 account, risking 1% means you can lose $100 on a trade. If your stop is $2 away, buy 50 shares.',
+              image: '💯',
             },
             {
-              type: 'text',
-              title: 'Calculating Position Size',
-              content: 'Position size = (Account value × Risk percentage) ÷ (Entry price - Stop loss). This formula ensures you never risk more than your chosen percentage.',
+              title: 'Position Size Formula',
+              content: 'Position size = (Account × Risk%) ÷ (Entry - Stop). This ensures consistent risk.',
+              image: '🧮',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Proper position sizing is more important than your entry strategy. Even great entries can be devastating if you risk too much on them.',
+              title: 'Volatility Matters',
+              content: 'More volatile stocks require smaller position sizes to maintain the same risk level.',
+              image: '📉',
             },
             {
-              type: 'text',
-              title: 'Adjusting for Volatility',
-              content: 'More volatile stocks require smaller position sizes to maintain the same risk level. Wider stops mean fewer shares, tighter stops mean more shares.',
-            },
-            {
-              type: 'key-point',
               title: 'Kelly Criterion',
-              content: 'Advanced traders use the Kelly Criterion to optimize position size based on win rate and risk-reward ratio. However, even Kelly suggests sizing conservatively.',
+              content: 'Advanced traders use Kelly Criterion to optimize position size based on win rate and risk-reward.',
+              image: '🎲',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Proper position sizing is crucial for survival. Never risk more than 1-2% per trade.',
+              image: '🎯',
             },
           ],
         },
@@ -379,36 +379,36 @@ async function main() {
         difficulty: 2,
         order: 8,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'What is a Stop Loss?',
-              content: 'A stop loss automatically exits your trade if price moves against you by a specified amount. It\'s your insurance policy against catastrophic losses.',
+              content: 'A stop loss automatically exits your trade if price moves against you by a specified amount. It\'s your insurance.',
+              image: '🛡️',
             },
             {
-              type: 'text',
-              title: 'Types of Stop Losses',
-              content: 'Fixed stop losses are set at a specific price. Trailing stops move with favorable price action to lock in profits. Percentage stops are based on the entry price.',
+              title: 'Fixed Stop Loss',
+              content: 'Set at a specific price level. Simple and easy to understand.',
+              image: '📍',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'If you buy at $100 with a stop at $95, your maximum loss is $5 per share. If the stock rises to $110 with a trailing stop of 5%, the stop moves to $104.50, locking in $4.50 profit.',
+              title: 'Trailing Stop',
+              content: 'Moves with favorable price action to lock in profits while limiting downside.',
+              image: '🎢',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Stop losses are essential for risk management. Never trade without one. The only exception is for very long-term investors with strict diversification.',
+              title: 'Where to Place Stops',
+              content: 'For long positions, place stops just below support. For shorts, place them just above resistance.',
+              image: '🎯',
             },
             {
-              type: 'text',
-              title: 'Where to Place Stop Losses',
-              content: 'Place stops just below support for long positions, just above resistance for short positions. Avoid obvious levels where others might target stops.',
-            },
-            {
-              type: 'key-point',
               title: 'Stop Hunting',
-              content: 'Markets sometimes push through obvious stop levels to trigger them before reversing. Consider placing stops slightly outside obvious levels to avoid being stopped out.',
+              content: 'Markets sometimes push through obvious stop levels. Consider placing stops slightly outside obvious levels.',
+              image: '🎣',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Never trade without a stop loss. It\'s your most important risk management tool.',
+              image: '🎯',
             },
           ],
         },
@@ -422,36 +422,36 @@ async function main() {
         difficulty: 3,
         order: 9,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
-              title: 'Risk-Reward Ratio',
-              content: 'The ratio between your potential loss and potential profit on a trade. It determines whether your winners can outweigh your losers over time.',
+              title: 'What is Risk-Reward?',
+              content: 'The ratio between your potential loss and potential profit. It determines if your winners can outweigh your losers.',
+              image: '⚖️',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'A 1:3 risk-reward means you risk $1 to make $3. If you win 40% of the time, you\'ll profit over time: (0.4 × $3) - (0.6 × $1) = $0.60 per trade.',
+              title: '1:3 Example',
+              content: 'Risk $1 to make $3. With a 40% win rate: (0.4 × $3) - (0.6 × $1) = $0.60 profit per trade.',
+              image: '💰',
             },
             {
-              type: 'text',
-              title: 'Minimum Recommended Ratio',
-              content: 'Aim for at least 1:2 risk-reward. This means your potential profit is at least twice your potential loss. More skilled traders aim for 1:3 or better.',
+              title: 'Minimum Ratio',
+              content: 'Aim for at least 1:2 risk-reward. This means your potential profit is at least twice your potential loss.',
+              image: '📊',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Good risk-reward allows profitability even with a 40-50% win rate. Poor risk-reward requires an extremely high win rate to be profitable.',
+              title: 'Calculating the Ratio',
+              content: 'Risk = Entry - Stop. Reward = Target - Entry. Ratio = Reward ÷ Risk. Calculate before every trade.',
+              image: '🧮',
             },
             {
-              type: 'text',
-              title: 'Calculating Risk-Reward',
-              content: 'Risk = Entry - Stop loss. Reward = Target - Entry. Ratio = Reward ÷ Risk. Always calculate this before entering a trade.',
+              title: 'Win Rate Matters',
+              content: 'Good risk-reward allows profitability even with 40-50% win rates. Poor risk-reward requires extremely high win rates.',
+              image: '🎲',
             },
             {
-              type: 'key-point',
-              title: 'When to Take Less',
-              content: 'Sometimes it\'s worth taking a lower risk-reward if the setup has a very high probability of success. Quality of setup matters alongside the ratio.',
+              title: 'Key Takeaway',
+              content: 'Always check risk-reward before entering. Never take a trade without a favorable ratio.',
+              image: '🎯',
             },
           ],
         },
@@ -467,36 +467,36 @@ async function main() {
         difficulty: 2,
         order: 10,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'Fear in Trading',
-              content: 'Fear causes traders to sell at the bottom and miss opportunities. It also prevents taking valid signals due to worry about potential losses.',
+              content: 'Fear causes traders to sell at the bottom and miss opportunities. It also prevents taking valid signals.',
+              image: '😰',
             },
             {
-              type: 'text',
               title: 'Greed in Trading',
-              content: 'Greed causes traders to hold winners too long, take excessive risks, and overtrade. It often follows winning streaks when confidence becomes overconfidence.',
+              content: 'Greed causes traders to hold winners too long, take excessive risks, and overtrade after winning streaks.',
+              image: '😈',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'After a big win, a trader might double their position size, violating their risk management rules. This is greed in action and often leads to giving back gains.',
-            },
-            {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Successful trading requires controlling emotions and following a plan. The market doesn\'t care about your feelings - stick to your system.',
-            },
-            {
-              type: 'text',
               title: 'Emotional Triggers',
-              content: 'Common triggers: losing streaks (fear), winning streaks (greed), missing a move (FOMO), market news (excitement). Recognize your triggers and have a plan for them.',
+              content: 'Common triggers: losing streaks (fear), winning streaks (greed), missing moves (FOMO), market news.',
+              image: '⚡',
             },
             {
-              type: 'key-point',
-              title: 'Managing Emotions',
-              content: 'Keep a trading journal to review emotional decisions. Take breaks after big wins or losses. Stick to your written trading plan regardless of how you feel.',
+              title: 'Following Your Plan',
+              content: 'The market doesn\'t care about your feelings. Stick to your written trading plan regardless of emotions.',
+              image: '📋',
+            },
+            {
+              title: 'Controlling Emotions',
+              content: 'Keep a trading journal. Take breaks after big wins or losses. Remove yourself from the screen when emotional.',
+              image: '🧘',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Successful trading requires controlling emotions. Follow your plan, not your feelings.',
+              image: '🎯',
             },
           ],
         },
@@ -510,36 +510,36 @@ async function main() {
         difficulty: 2,
         order: 11,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
               title: 'What is FOMO?',
-              content: 'The fear of missing out causes traders to chase prices after big moves. They buy at the top because they don\'t want to miss out on gains that have already happened.',
+              content: 'The fear of missing out causes traders to chase prices after big moves. They buy at the top instead of waiting for setups.',
+              image: '😱',
             },
             {
-              type: 'text',
-              title: 'Why FOMO is Dangerous',
-              content: 'Chasing price often leads to buying at the top, just before a reversal. By the time you hear about a big move, the smart money has often already taken profits.',
+              title: 'Why It\'s Dangerous',
+              content: 'Chasing price often leads to buying at the top, just before a reversal. Smart money has often already taken profits.',
+              image: '📉',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'A stock jumps 20% on good news. You buy at the high. The next day, it drops 10% as early buyers take profits. You\'re now down and stuck in a losing trade.',
+              title: 'FOMO Example',
+              content: 'Stock jumps 20% on news. You buy at the high. Next day it drops 10% as early buyers take profits. You\'re now down.',
+              image: '💸',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Chasing price often leads to buying at the top. Wait for proper setups and don\'t worry about missing moves - there will always be another opportunity.',
-            },
-            {
-              type: 'text',
               title: 'Overcoming FOMO',
-              content: 'Accept that you\'ll miss some moves. Focus on your own plan and edge. If you miss a move, it\'s better than losing money chasing it. There\'s always another trade.',
+              content: 'Accept that you\'ll miss some moves. Focus on your own plan. There will always be another opportunity.',
+              image: '🧘',
             },
             {
-              type: 'key-point',
-              title: 'FOMO and Social Media',
-              content: 'Social media amplifies FOMO by constantly showing big winners. Remember that people rarely post their losers. Focus on your own performance, not others\' highlights.',
+              title: 'Social Media Impact',
+              content: 'Social media amplifies FOMO by showing only winners. Remember: people rarely post their losers.',
+              image: '📱',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Don\'t chase price. Wait for proper setups. Missing a move is better than losing money chasing it.',
+              image: '🎯',
             },
           ],
         },
@@ -555,36 +555,36 @@ async function main() {
         difficulty: 3,
         order: 12,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
-              title: 'Components of a Trading Plan',
-              content: 'Entry rules, exit rules, position sizing, risk management rules, timeframes to trade, markets to trade, and daily routines.',
+              title: 'Plan Components',
+              content: 'Entry rules, exit rules, position sizing, risk management, timeframes, markets, and daily routines.',
+              image: '📋',
             },
             {
-              type: 'text',
               title: 'Entry Rules',
-              content: 'Specific conditions that must be met before entering a trade: chart patterns, indicator signals, time of day, market conditions, confirmation requirements.',
+              content: 'Specific conditions for entering: chart patterns, indicator signals, time of day, market conditions, confirmation.',
+              image: '🎯',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'Entry rule: "Only buy when price bounces off support with RSI below 30 and increasing volume. Enter on the candle that confirms the bounce."',
-            },
-            {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Write down your plan and follow it consistently. A plan you don\'t follow is useless. Trading without a plan is gambling.',
-            },
-            {
-              type: 'text',
               title: 'Exit Rules',
-              content: 'Take profit targets, stop loss placement, trailing stop rules, time-based exits, and conditions for early exit if the setup invalidates.',
+              content: 'Take profit targets, stop loss placement, trailing stops, time-based exits, early exit conditions.',
+              image: '🚪',
             },
             {
-              type: 'key-point',
+              title: 'Writing It Down',
+              content: 'A plan you do not follow is useless. Write it down and follow it consistently to avoid emotional decisions.',
+              image: '✍️',
+            },
+            {
               title: 'Review and Adjust',
-              content: 'Review your plan weekly. What is working? What is not? Adjust based on data, not emotions. But do not abandon your plan after a few losses.',
+              content: 'Review your plan weekly. Adjust based on data, not emotions. But do not abandon it after a few losses.',
+              image: '📊',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'A trading plan is your roadmap to success. Follow it consistently and you will improve over time.',
+              image: '🎯',
             },
           ],
         },
@@ -598,36 +598,36 @@ async function main() {
         difficulty: 3,
         order: 13,
         content: {
-          sections: [
+          pages: [
             {
-              type: 'text',
-              title: 'Entry Points',
-              content: 'Look for confluence of factors: support/resistance, trend direction, indicator signals, volume confirmation, and market conditions.',
+              title: 'What is Confluence?',
+              content: 'When multiple factors align at the same point: support/resistance, trend, indicators, volume, and timing.',
+              image: '🎯',
             },
             {
-              type: 'text',
-              title: 'Confluence',
-              content: 'The more factors that align at your entry point, the higher the probability of success. One signal is okay, three or more aligned signals are much better.',
+              title: 'Good Entry Points',
+              content: 'Look for confluence at support/resistance with trend confirmation and multiple aligned factors.',
+              image: '📍',
             },
             {
-              type: 'example',
-              title: 'Example',
-              content: 'Good entry: Price at support (1), RSI oversold (2), bullish candle pattern (3), increasing volume (4). This confluence of 4 factors increases success probability.',
+              title: 'Entry Example',
+              content: 'Price at support + RSI oversold + bullish candle + increasing volume = High probability entry.',
+              image: '✨',
             },
             {
-              type: 'key-point',
-              title: 'Key Point',
-              content: 'Have predefined exit points for both profits and losses. Never enter a trade without knowing where you\'ll exit, regardless of outcome.',
-            },
-            {
-              type: 'text',
               title: 'Exit Strategies',
-              content: 'Scale out of positions in parts rather than all at once. Move stops to breakeven once the trade is profitable. Let winners run but have a trailing stop.',
+              content: 'Scale out in parts, move stops to breakeven, let winners run with trailing stops, exit early if setup invalidates.',
+              image: '🚪',
             },
             {
-              type: 'key-point',
-              title: 'When to Exit Early',
-              content: 'Exit early if the setup invalidates: momentum fades, opposite signal appears, news changes the thesis, or market conditions become unfavorable.',
+              title: 'Predefined Exits',
+              content: 'Always know where you will exit (profit target or stop loss) before you enter the trade.',
+              image: '🎯',
+            },
+            {
+              title: 'Key Takeaway',
+              content: 'Confluence increases success probability. Always enter and exit according to your plan.',
+              image: '🎯',
             },
           ],
         },
