@@ -30,7 +30,7 @@ export async function GET(
 
     return NextResponse.json({
       lesson,
-      quiz: lesson.quizzes[0] || null,
+      quizzes: lesson.quizzes,
     })
   } catch (error) {
     console.error('Failed to fetch lesson:', error)

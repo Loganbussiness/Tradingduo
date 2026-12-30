@@ -29,7 +29,8 @@ function LessonPageContent() {
   const lessonId = params.id as string
 
   const [lesson, setLesson] = useState<any>(null)
-  const [quiz, setQuiz] = useState<Quiz | null>(null)
+  const [quizzes, setQuizzes] = useState<Quiz[]>([])
+  const [currentQuizIndex, setCurrentQuizIndex] = useState(0)
   const [currentStep, setCurrentStep] = useState<'lesson' | 'quiz'>('lesson')
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
   const [showResult, setShowResult] = useState(false)
@@ -53,7 +54,7 @@ function LessonPageContent() {
       if (response.ok) {
         const data = await response.json()
         setLesson(data.lesson)
-        setQuiz(data.quiz)
+        setQuizzes(data.quizzes || [])
       }
     } catch (error) {
       console.error('Failed to fetch lesson:', error)
@@ -68,9 +69,10 @@ function LessonPageContent() {
   }
 
   const handleSubmitAnswer = async () => {
-    if (selectedAnswer === null || !quiz) return
+    if (selectedAnswer === null || quizzes.length === 0) return
 
-    const isCorrect = selectedAnswer === quiz.correctAnswer
+    const currentQuiz = quizzes[currentQuizIndex]
+    const isCorrect = selectedAnswer === currentQuiz.correctAnswer
     setShowResult(true)
 
     try {
@@ -78,7 +80,7 @@ function LessonPageContent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          quizId: quiz.id,
+          quizId: currentQuiz.id,
           selectedAnswer,
           isCorrect,
         }),
@@ -170,22 +172,35 @@ function LessonPageContent() {
         )}
 
         {/* Quiz */}
-        {currentStep === 'quiz' && quiz && (
+        {currentStep === 'quiz' && quizzes.length > 0 && (
           <div className="space-y-6">
+            {/* Quiz Progress */}
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm font-medium text-gray-600">
+                Question {currentQuizIndex + 1} of {quizzes.length}
+              </span>
+              <div className="w-1/2 bg-gray-200 rounded-full h-2">
+                <div
+                  className="bg-green-500 h-2 rounded-full transition-all"
+                  style={{ width: `${((currentQuizIndex + 1) / quizzes.length) * 100}%` }}
+                />
+              </div>
+            </div>
+
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Quiz Time!</h2>
-              <p className="text-lg text-gray-700">{quiz.question}</p>
+              <p className="text-lg text-gray-700">{quizzes[currentQuizIndex].question}</p>
             </div>
 
             <div className="space-y-3">
-              {quiz.options.map((option, index) => (
+              {quizzes[currentQuizIndex].options.map((option, index) => (
                 <button
                   key={index}
                   onClick={() => handleAnswerSelect(index)}
                   disabled={showResult}
                   className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                     showResult
-                      ? index === quiz.correctAnswer
+                      ? index === quizzes[currentQuizIndex].correctAnswer
                         ? 'bg-green-50 border-green-500'
                         : selectedAnswer === index
                         ? 'bg-red-50 border-red-500'
@@ -199,7 +214,7 @@ function LessonPageContent() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
                         showResult
-                          ? index === quiz.correctAnswer
+                          ? index === quizzes[currentQuizIndex].correctAnswer
                             ? 'bg-green-500 text-white'
                             : selectedAnswer === index
                             ? 'bg-red-500 text-white'
@@ -220,15 +235,15 @@ function LessonPageContent() {
             {showResult && (
               <div
                 className={`p-6 rounded-xl border-2 ${
-                  selectedAnswer === quiz.correctAnswer
+                  selectedAnswer === quizzes[currentQuizIndex].correctAnswer
                     ? 'bg-green-50 border-green-500'
                     : 'bg-red-50 border-red-500'
                 }`}
               >
                 <h3 className="font-semibold mb-2">
-                  {selectedAnswer === quiz.correctAnswer ? '🎉 Correct!' : '❌ Incorrect'}
+                  {selectedAnswer === quizzes[currentQuizIndex].correctAnswer ? '🎉 Correct!' : '❌ Incorrect'}
                 </h3>
-                <p className="text-gray-700">{quiz.explanation}</p>
+                <p className="text-gray-700">{quizzes[currentQuizIndex].explanation}</p>
               </div>
             )}
 
@@ -239,6 +254,17 @@ function LessonPageContent() {
                 className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Check Answer
+              </button>
+            ) : currentQuizIndex < quizzes.length - 1 ? (
+              <button
+                onClick={() => {
+                  setCurrentQuizIndex(currentQuizIndex + 1)
+                  setSelectedAnswer(null)
+                  setShowResult(false)
+                }}
+                className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-xl transition"
+              >
+                Next Question
               </button>
             ) : (
               <button
