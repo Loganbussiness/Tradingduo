@@ -77,32 +77,32 @@ async function main() {
           pages: [
             {
               title: 'What is a Stock?',
-              content: 'A stock represents a share in the ownership of a company. When you buy a stock, you become a partial owner of that company.',
+              content: 'Think of a stock like buying a tiny piece of a company. When you buy a stock, you become a part-owner of that business. If the company does well, your stock becomes more valuable.',
               image: '📈',
             },
             {
-              title: 'Why Companies Issue Stocks',
-              content: 'Companies issue stocks to raise money for growth without taking on debt. This money can be used for expansion, research, hiring, or other business needs.',
+              title: 'Real-World Example',
+              content: 'Imagine Apple makes iPhones. If you buy Apple stock, you own a tiny fraction of Apple. When more people buy iPhones, Apple makes more money, and your stock becomes worth more.',
+              image: '🍎',
+            },
+            {
+              title: 'Why Companies Sell Stocks',
+              content: 'Companies sell stocks to raise money. Instead of borrowing from a bank (which they have to pay back), they sell pieces of ownership to investors.',
               image: '💰',
             },
             {
-              title: 'Your Ownership Stake',
-              content: 'If you buy Apple stock, you own a tiny fraction of Apple Inc. You may receive dividends (profit sharing) if the company pays them.',
-              image: '🏢',
+              title: 'How You Make Money',
+              content: 'You make money in two ways: 1) The stock price goes up (you sell for more than you bought), or 2) The company pays you dividends (a share of profits).',
+              image: '💵',
             },
             {
-              title: 'Types of Stocks',
-              content: 'Common stocks give voting rights. Preferred stocks have priority for dividends. Growth stocks reinvest profits, while dividend stocks pay out profits.',
-              image: '📊',
-            },
-            {
-              title: 'Risk vs Reward',
-              content: 'Stocks offer higher potential returns than savings accounts, but also come with higher risk. You can lose money if the stock price drops.',
-              image: '⚖️',
+              title: 'The Risk',
+              content: 'Stocks can also lose value. If the company struggles, your stock becomes worth less. You might lose some or all of your investment. Never invest money you can\'t afford to lose.',
+              image: '⚠️',
             },
             {
               title: 'Key Takeaway',
-              content: 'Stocks represent ownership in a company. They offer growth potential but come with risk. Never invest more than you can afford to lose.',
+              content: 'Stocks = ownership in a company. You profit when the company succeeds. Always understand the risk before investing.',
               image: '🎯',
             },
           ],
@@ -119,33 +119,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'Regular Trading Hours',
-              content: 'The US stock market is open Monday through Friday, 9:30 AM to 4:00 PM Eastern Time. This is when most trading volume occurs.',
+              title: 'When Can You Trade?',
+              content: 'The US stock market is only open on weekdays, Monday through Friday, from 9:30 AM to 4:00 PM Eastern Time. Outside these hours, regular trading doesn\'t happen.',
               image: '🕐',
             },
             {
-              title: 'Pre-Market Trading',
-              content: 'Pre-market runs from 4:00 AM to 9:30 AM ET. Volume is lower and prices can be more volatile during this time.',
+              title: 'What is Pre-Market?',
+              content: 'Before regular hours (4:00 AM to 9:30 AM), some trading happens called "pre-market." Fewer people are trading, so prices can jump around unpredictably.',
               image: '🌅',
             },
             {
-              title: 'After-Hours Trading',
-              content: 'After-hours runs from 4:00 PM to 8:00 PM ET. Important news often breaks during this time, causing big price moves.',
+              title: 'What is After-Hours?',
+              content: 'After the market closes (4:00 PM to 8:00 PM), "after-hours" trading happens. Big news often comes out now, causing prices to move dramatically.',
               image: '🌙',
             },
             {
-              title: 'Market Holidays',
-              content: 'The market is closed on major holidays like New Year\'s Day, Independence Day, Thanksgiving, and Christmas.',
-              image: '🎄',
-            },
-            {
               title: 'Why Stick to Regular Hours?',
-              content: 'Pre-market and after-hours have lower volume and higher volatility. Beginners should trade during regular hours.',
+              content: 'Regular hours have the most traders, meaning you\'ll get fair prices. Pre-market and after-hours have fewer traders, making it easier to get bad prices.',
               image: '⚠️',
             },
             {
+              title: 'Market Holidays',
+              content: 'The market is closed on holidays like New Year\'s Day, July 4th, Thanksgiving, and Christmas. Always check the calendar before planning to trade.',
+              image: '🎄',
+            },
+            {
               title: 'Key Takeaway',
-              content: 'Trade during regular hours (9:30 AM - 4:00 PM ET) for the best liquidity and price discovery.',
+              content: 'Trade during regular hours (9:30 AM - 4:00 PM) for the best prices. Avoid pre-market and after-hours as a beginner.',
               image: '🎯',
             },
           ],
@@ -162,33 +162,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'Market Orders',
-              content: 'A market order executes immediately at the current market price. It guarantees execution but not price.',
+              title: 'Market Order Explained',
+              content: 'A market order means "buy it now at whatever price." You\'ll definitely get the stock, but you might pay more than you expected if the price suddenly jumps.',
               image: '⚡',
             },
             {
-              title: 'Limit Orders',
-              content: 'A limit order only executes at a specific price or better. It guarantees price but not execution.',
+              title: 'When to Use Market Orders',
+              content: 'Use market orders when you want to buy immediately and don\'t care about the exact price. Good for fast-moving stocks where getting in quickly matters.',
+              image: '🏃',
+            },
+            {
+              title: 'Limit Order Explained',
+              content: 'A limit order means "I\'ll only buy at this price or lower." You set your maximum price. If the stock is more expensive, your order won\'t execute.',
               image: '🎚',
             },
             {
-              title: 'Stop Orders',
-              content: 'A stop order becomes a market order when a specified price is reached. Stop-loss orders protect against losses.',
-              image: '🛑',
+              title: 'When to Use Limit Orders',
+              content: 'Use limit orders when you want to control exactly how much you pay. You might miss the trade if the price never reaches your target, but you\'ll never overpay.',
+              image: '💰',
             },
             {
-              title: 'Order Duration',
-              content: 'Day orders expire at end of day. GTC orders remain active until filled. FOK orders must execute immediately or cancel.',
-              image: '⏰',
-            },
-            {
-              title: 'Market Order Example',
-              content: 'You buy at market price - you get filled immediately but might get a worse price due to slippage.',
-              image: '📉',
+              title: 'Stop Loss Explained',
+              content: 'A stop loss is an automatic sell order. If the stock drops to a certain price, it sells automatically to prevent bigger losses. Think of it as insurance.',
+              image: '🛡️',
             },
             {
               title: 'Key Takeaway',
-              content: 'Market orders guarantee execution, limit orders guarantee price. Choose based on your priority.',
+              content: 'Market orders = speed, limit orders = price control, stop loss = protection. Always use stop losses to limit risk.',
               image: '🎯',
             },
           ],
@@ -207,33 +207,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'Candlestick Basics',
-              content: 'Each candlestick shows the open, high, low, and close price. The body shows the range between open and close.',
-              image: '🕯️',
-            },
-            {
-              title: 'Green Candles',
-              content: 'Green means price closed higher than it opened (bullish). The bottom is the open, top is the close.',
-              image: '🟢',
-            },
-            {
-              title: 'Red Candles',
-              content: 'Red means price closed lower than it opened (bearish). The top is the open, bottom is the close.',
-              image: '🔴',
-            },
-            {
-              title: 'Reading Price Action',
-              content: 'Long candles show strong momentum. Short candles show indecision. Long wicks show price rejection.',
+              title: 'What is a Chart?',
+              content: 'A stock chart shows you the price history over time. It tells you what the stock was worth yesterday, last week, last month, so you can see patterns.',
               image: '📊',
             },
             {
-              title: 'Chart Patterns',
-              content: 'Dojis, hammers, and engulfing candles can signal potential reversals. Always confirm with other indicators.',
-              image: '🔍',
+              title: 'What is a Candlestick?',
+              content: 'Each candlestick shows one time period (like one day). It tells you four things: the starting price, ending price, highest price, and lowest price of that day.',
+              image: '🕯️',
+            },
+            {
+              title: 'Green Candle',
+              content: 'A green candle means the stock went UP that day. The bottom of the candle is where it started, the top is where it ended.',
+              image: '🟢',
+            },
+            {
+              title: 'Red Candle',
+              content: 'A red candle means the stock went DOWN that day. The top of the candle is where it started, the bottom is where it ended.',
+              image: '🔴',
+            },
+            {
+              title: 'Reading the Story',
+              content: 'Long candles show big price moves (strong movement). Short candles show small moves (no one really decided). Wicks show prices that were reached but rejected.',
+              image: '📖',
             },
             {
               title: 'Key Takeaway',
-              content: 'Candlesticks tell the story of price action. Learn to read them to understand market sentiment.',
+              content: 'Candlesticks tell the story of price movement. Green = up, red = down. Use them to understand what buyers and sellers are doing.',
               image: '🎯',
             },
           ],
@@ -250,33 +250,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'What are Moving Averages?',
-              content: 'Moving averages smooth out price data to identify trends by calculating average prices over time.',
+              title: 'What is a Moving Average?',
+              content: 'A moving average smooths out the wiggles in a stock chart. It shows you the overall trend by calculating the average price over time.',
               image: '📈',
             },
             {
+              title: 'Why Use Moving Averages?',
+              content: 'Stock prices jump around a lot. Moving averages help you see the real direction - is the stock generally going up or down over time?',
+              image: '🔍',
+            },
+            {
               title: 'Simple Moving Average (SMA)',
-              content: 'SMA gives equal weight to all periods. A 50-day SMA averages the last 50 closing prices.',
+              content: 'SMA takes the average of the last X days. A 50-day SMA averages the last 50 days\' prices. It treats all days equally.',
               image: '📊',
             },
             {
               title: 'Exponential Moving Average (EMA)',
-              content: 'EMA gives more weight to recent prices, making it faster to react to price changes.',
+              content: 'EMA gives more importance to recent prices. It reacts faster to what\'s happening NOW rather than what happened weeks ago.',
               image: '⚡',
             },
             {
-              title: 'Golden Cross',
-              content: 'When a shorter MA crosses above a longer MA, it signals a bullish trend (golden cross).',
-              image: '✨',
-            },
-            {
-              title: 'Death Cross',
-              content: 'When a shorter MA crosses below a longer MA, it signals a bearish trend (death cross).',
-              image: '💀',
+              title: 'How Traders Use Them',
+              content: 'If the price is above the moving average, it\'s going up (uptrend). If below, it\'s going down (downtrend). This helps you decide when to buy or sell.',
+              image: '🎯',
             },
             {
               title: 'Key Takeaway',
-              content: 'Use multiple MAs together (20, 50, 200-day) for trend confirmation and signals.',
+              content: 'Moving averages smooth out price noise to show the real trend. Use them to see if a stock is generally going up or down.',
               image: '🎯',
             },
           ],
@@ -294,32 +294,32 @@ async function main() {
           pages: [
             {
               title: 'What is Support?',
-              content: 'Support is a price level where buying pressure prevents further decline. It acts like a floor.',
+              content: 'Support is like a floor for the stock price. Think of it as a price where buyers keep stepping in and buying, preventing the price from falling further.',
               image: '🛡️',
             },
             {
               title: 'What is Resistance?',
-              content: 'Resistance is a price level where selling pressure prevents further advance. It acts like a ceiling.',
+              content: 'Resistance is like a ceiling for the stock price. It\'s a price where sellers keep emerging, preventing the price from going higher.',
               image: '🚧',
             },
             {
-              title: 'Role Reversal',
-              content: 'When support breaks, it often becomes resistance. When resistance breaks, it often becomes support.',
-              image: '🔄',
+              title: 'Why These Levels Matter',
+              content: 'If a stock has bounced off $100 three times, traders notice. They\'ll likely buy near $100 again, expecting it to bounce. These become self-fulfilling prophecies.',
+              image: '🔮',
             },
             {
-              title: 'Trading These Levels',
-              content: 'Buy near support with stop below it. Sell near resistance with stop above it.',
+              title: 'Trading Support',
+              content: 'When price hits support, traders buy. If support breaks (price goes below), the floor is gone and price often drops fast. That\'s why traders set stop losses just below support.',
               image: '💰',
             },
             {
-              title: 'False Breakouts',
-              content: 'Watch for false breakouts where price briefly breaks a level then reverses, trapping traders.',
-              image: '⚠️',
+              title: 'Role Reversal',
+              content: 'Once support breaks, it often becomes resistance. The price keeps hitting that old level from below but can\'t break through because traders remember it as a "floor."',
+              image: '🔄',
             },
             {
               title: 'Key Takeaway',
-              content: 'Support and resistance are key levels where price reacts. Use them for entries and exits.',
+              content: 'Support = floor, Resistance = ceiling. Buy near support, sell near resistance. These levels work because everyone watches them.',
               image: '🎯',
             },
           ],
@@ -338,33 +338,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'The 1-2% Rule',
-              content: 'Never risk more than 1-2% of your account on a single trade. This ensures you can survive losing streaks.',
+              title: 'What is Position Sizing?',
+              content: 'Position sizing means deciding HOW MANY shares to buy. It\'s not about which stock to pick - it\'s about how much money to risk on each trade.',
               image: '📏',
             },
             {
-              title: 'Example Calculation',
-              content: 'With a $10,000 account, risking 1% means you can lose $100 on a trade. If your stop is $2 away, buy 50 shares.',
+              title: 'The 1-2% Rule',
+              content: 'Never risk more than 1-2% of your total money on a single trade. If you have $10,000, never risk more than $100-$200 on one trade.',
               image: '💯',
             },
             {
-              title: 'Position Size Formula',
-              content: 'Position size = (Account × Risk%) ÷ (Entry - Stop). This ensures consistent risk.',
+              title: 'Why This Matters',
+              content: 'Even the best traders lose sometimes. If you risk 50% on a trade and lose, you\'re crippled. If you risk 1% and lose, you can easily recover.',
+              image: '⚠️',
+            },
+            {
+              title: 'Example',
+              content: 'You have $10,000. You want to risk 1% ($100). If your stop loss is $2 per share away, you can buy 50 shares ($100 ÷ $2 = 50).',
               image: '🧮',
             },
             {
-              title: 'Volatility Matters',
-              content: 'More volatile stocks require smaller position sizes to maintain the same risk level.',
+              title: 'Adjusting for Volatility',
+              content: 'If a stock jumps around a lot (volatile), you need to buy fewer shares to keep your risk at 1%. Calmer stocks let you buy more shares.',
               image: '📉',
             },
             {
-              title: 'Kelly Criterion',
-              content: 'Advanced traders use Kelly Criterion to optimize position size based on win rate and risk-reward.',
-              image: '🎲',
-            },
-            {
               title: 'Key Takeaway',
-              content: 'Proper position sizing is crucial for survival. Never risk more than 1-2% per trade.',
+              content: 'Position sizing controls risk. Never risk more than 1-2% per trade. This is how you survive losing streaks.',
               image: '🎯',
             },
           ],
@@ -382,32 +382,32 @@ async function main() {
           pages: [
             {
               title: 'What is a Stop Loss?',
-              content: 'A stop loss automatically exits your trade if price moves against you by a specified amount. It\'s your insurance.',
+              content: 'A stop loss is an automatic sell order. You tell your broker "if the stock drops to $95, sell it automatically." It\'s like an insurance policy against big losses.',
               image: '🛡️',
             },
             {
-              title: 'Fixed Stop Loss',
-              content: 'Set at a specific price level. Simple and easy to understand.',
+              title: 'Why You Need It',
+              content: 'Without a stop loss, a small loss can become a catastrophe. If you buy at $100 and it drops to $50, you\'ve lost 50%. With a stop at $95, you only lose 5%.',
+              image: '⚠️',
+            },
+            {
+              title: 'Where to Place It',
+              content: 'For a long position (you bought the stock), place your stop loss below the current price. Usually just below a support level (a price where the stock tends to bounce).',
               image: '📍',
             },
             {
               title: 'Trailing Stop',
-              content: 'Moves with favorable price action to lock in profits while limiting downside.',
+              content: 'A trailing stop moves up as the stock goes up. If you buy at $100 with a $5 trailing stop, and the stock goes to $110, your stop moves to $105. You lock in profit while still protecting against drops.',
               image: '🎢',
             },
             {
-              title: 'Where to Place Stops',
-              content: 'For long positions, place stops just below support. For shorts, place them just above resistance.',
-              image: '🎯',
-            },
-            {
-              title: 'Stop Hunting',
-              content: 'Markets sometimes push through obvious stop levels. Consider placing stops slightly outside obvious levels.',
-              image: '🎣',
+              title: 'The Golden Rule',
+              content: 'NEVER enter a trade without a stop loss. The only exception is long-term investing where you\'ve done deep research and plan to hold for years.',
+              image: '📜',
             },
             {
               title: 'Key Takeaway',
-              content: 'Never trade without a stop loss. It\'s your most important risk management tool.',
+              content: 'Stop losses protect you from catastrophic losses. Always use them. They\'re your most important risk management tool.',
               image: '🎯',
             },
           ],
@@ -425,32 +425,32 @@ async function main() {
           pages: [
             {
               title: 'What is Risk-Reward?',
-              content: 'The ratio between your potential loss and potential profit. It determines if your winners can outweigh your losers.',
+              content: 'Risk-reward compares how much you might lose to how much you might gain. It answers: "Is this trade worth taking?"',
               image: '⚖️',
             },
             {
-              title: '1:3 Example',
-              content: 'Risk $1 to make $3. With a 40% win rate: (0.4 × $3) - (0.6 × $1) = $0.60 profit per trade.',
-              image: '💰',
-            },
-            {
-              title: 'Minimum Ratio',
-              content: 'Aim for at least 1:2 risk-reward. This means your potential profit is at least twice your potential loss.',
+              title: 'The Ratio',
+              content: 'A 1:2 ratio means you risk $1 to make $2. A 1:3 ratio means you risk $1 to make $3. Higher is better because you can lose more trades and still come out ahead.',
               image: '📊',
             },
             {
-              title: 'Calculating the Ratio',
-              content: 'Risk = Entry - Stop. Reward = Target - Entry. Ratio = Reward ÷ Risk. Calculate before every trade.',
+              title: 'Why It Matters',
+              content: 'If you have a 1:3 ratio, you can lose 2 out of 3 trades and still make money. Your one win ($3) covers your two losses ($1 each) plus profit.',
+              image: '💰',
+            },
+            {
+              title: 'Minimum Standard',
+              content: 'Never take a trade with worse than 1:2 risk-reward. If you might lose more than you might gain, the math is against you.',
+              image: '📉',
+            },
+            {
+              title: 'Example',
+              content: 'You buy at $100, target $110 (make $10), stop at $97 (lose $3). That\'s a 1:3.3 ratio - excellent! If target was $101 (make $1), that\'s 1:0.3 - terrible.',
               image: '🧮',
             },
             {
-              title: 'Win Rate Matters',
-              content: 'Good risk-reward allows profitability even with 40-50% win rates. Poor risk-reward requires extremely high win rates.',
-              image: '🎲',
-            },
-            {
               title: 'Key Takeaway',
-              content: 'Always check risk-reward before entering. Never take a trade without a favorable ratio.',
+              content: 'Always check risk-reward before trading. Aim for at least 1:2. Good ratios let you be wrong often and still profitable.',
               image: '🎯',
             },
           ],
@@ -470,32 +470,32 @@ async function main() {
           pages: [
             {
               title: 'Fear in Trading',
-              content: 'Fear causes traders to sell at the bottom and miss opportunities. It also prevents taking valid signals.',
+              content: 'Fear makes you sell when you should hold. You see the stock drop a little and panic, selling at the bottom before it bounces back up. This locks in your losses.',
               image: '😰',
             },
             {
               title: 'Greed in Trading',
-              content: 'Greed causes traders to hold winners too long, take excessive risks, and overtrade after winning streaks.',
+              content: 'Greed makes you hold when you should sell. The stock goes up and you think "it\'ll go higher forever!" Then it crashes and you lose all your gains.',
               image: '😈',
             },
             {
-              title: 'Emotional Triggers',
-              content: 'Common triggers: losing streaks (fear), winning streaks (greed), missing moves (FOMO), market news.',
+              title: 'The Cycle',
+              content: 'Losing traders: Fear makes them sell at bottoms. Winning traders: Greed makes them miss taking profits. Both emotions lose you money.',
+              image: '🔄',
+            },
+            {
+              title: 'Common Triggers',
+              content: 'Big news excites you (greed). A losing streak scares you (fear). Seeing others make money (FOMO). All lead to bad decisions.',
               image: '⚡',
             },
             {
-              title: 'Following Your Plan',
-              content: 'The market doesn\'t care about your feelings. Stick to your written trading plan regardless of emotions.',
+              title: 'The Solution',
+              content: 'Have a written plan. "I will sell at X price, no matter what." Follow your plan, not your feelings. The market doesn\'t care about your emotions.',
               image: '📋',
             },
             {
-              title: 'Controlling Emotions',
-              content: 'Keep a trading journal. Take breaks after big wins or losses. Remove yourself from the screen when emotional.',
-              image: '🧘',
-            },
-            {
               title: 'Key Takeaway',
-              content: 'Successful trading requires controlling emotions. Follow your plan, not your feelings.',
+              content: 'Fear and greed will ruin you. Follow a written trading plan to make decisions instead of emotions.',
               image: '🎯',
             },
           ],
@@ -513,32 +513,32 @@ async function main() {
           pages: [
             {
               title: 'What is FOMO?',
-              content: 'The fear of missing out causes traders to chase prices after big moves. They buy at the top instead of waiting for setups.',
+              content: 'FOMO stands for "Fear Of Missing Out." You see a stock rocketing up and think "I need to buy NOW or I\'ll miss the gains!" So you buy at the top.',
               image: '😱',
             },
             {
               title: 'Why It\'s Dangerous',
-              content: 'Chasing price often leads to buying at the top, just before a reversal. Smart money has often already taken profits.',
+              content: 'By the time you hear about a hot stock, the smart money (professional traders) has often already bought and is taking profits. You buy right before it drops.',
               image: '📉',
             },
             {
-              title: 'FOMO Example',
-              content: 'Stock jumps 20% on news. You buy at the high. Next day it drops 10% as early buyers take profits. You\'re now down.',
+              title: 'The Cycle',
+              content: 'Stock jumps on news → Everyone talks about it → You buy at the top → Early buyers sell → Stock drops → You lose money.',
+              image: '🔄',
+            },
+            {
+              title: 'Real Example',
+              content: 'A stock is $50. Good news comes out, it jumps to $60. You buy at $60. Next day it drops to $55 as early buyers take profits. You\'re now down $5 per share.',
               image: '💸',
             },
             {
-              title: 'Overcoming FOMO',
-              content: 'Accept that you\'ll miss some moves. Focus on your own plan. There will always be another opportunity.',
+              title: 'The Solution',
+              content: 'Accept you\'ll miss some moves. There will ALWAYS be another opportunity. Wait for proper setups instead of chasing price.',
               image: '🧘',
             },
             {
-              title: 'Social Media Impact',
-              content: 'Social media amplifies FOMO by showing only winners. Remember: people rarely post their losers.',
-              image: '📱',
-            },
-            {
               title: 'Key Takeaway',
-              content: 'Don\'t chase price. Wait for proper setups. Missing a move is better than losing money chasing it.',
+              content: 'Don\'t chase price. Missing a move is better than losing money chasing it. Patience pays off in trading.',
               image: '🎯',
             },
           ],
@@ -557,33 +557,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'Plan Components',
-              content: 'Entry rules, exit rules, position sizing, risk management, timeframes, markets, and daily routines.',
+              title: 'What is a Trading Plan?',
+              content: 'A trading plan is like a business plan for your trading. It\'s a written document that tells you exactly when to buy, when to sell, and how much to risk.',
               image: '📋',
             },
             {
-              title: 'Entry Rules',
-              content: 'Specific conditions for entering: chart patterns, indicator signals, time of day, market conditions, confirmation.',
-              image: '🎯',
-            },
-            {
-              title: 'Exit Rules',
-              content: 'Take profit targets, stop loss placement, trailing stops, time-based exits, early exit conditions.',
-              image: '🚪',
-            },
-            {
-              title: 'Writing It Down',
-              content: 'A plan you do not follow is useless. Write it down and follow it consistently to avoid emotional decisions.',
+              title: 'What Goes In It',
+              content: 'Your plan should include: What signals you look for before buying, where you\'ll set your stop loss, where you\'ll take profits, and how much you\'ll risk per trade.',
               image: '✍️',
             },
             {
-              title: 'Review and Adjust',
-              content: 'Review your plan weekly. Adjust based on data, not emotions. But do not abandon it after a few losses.',
+              title: 'Why You Need It',
+              content: 'Without a plan, you\'re gambling. With a plan, you\'re running a business. A plan keeps you from making emotional decisions in the heat of the moment.',
+              image: '🎯',
+            },
+            {
+              title: 'Following Your Plan',
+              content: 'The hardest part is actually following it. When a trade is losing, you\'ll want to break your rules. Don\'t. The plan is designed to protect you from yourself.',
+              image: '🛡️',
+            },
+            {
+              title: 'Adjusting Your Plan',
+              content: 'Review your plan weekly. What is working? What is not? Adjust based on data, not emotions. But do not abandon it after a few losses.',
               image: '📊',
             },
             {
               title: 'Key Takeaway',
-              content: 'A trading plan is your roadmap to success. Follow it consistently and you will improve over time.',
+              content: 'Write down your trading rules and follow them. A good plan followed consistently beats a perfect plan abandoned when things get tough.',
               image: '🎯',
             },
           ],
@@ -600,33 +600,33 @@ async function main() {
         content: {
           pages: [
             {
-              title: 'What is Confluence?',
-              content: 'When multiple factors align at the same point: support/resistance, trend, indicators, volume, and timing.',
+              title: 'What is a Good Entry?',
+              content: 'A good entry is buying at the right time - not too early (before the move starts) and not too late (after the move is over). You want to catch the move in the middle.',
               image: '🎯',
             },
             {
-              title: 'Good Entry Points',
-              content: 'Look for confluence at support/resistance with trend confirmation and multiple aligned factors.',
-              image: '📍',
-            },
-            {
-              title: 'Entry Example',
-              content: 'Price at support + RSI oversold + bullish candle + increasing volume = High probability entry.',
+              title: 'What is Confluence?',
+              content: 'Confluence means multiple things line up at the same time. Like: price is at support AND the trend is up AND there\'s a buy signal. More things lining up = higher chance of success.',
               image: '✨',
             },
             {
-              title: 'Exit Strategies',
-              content: 'Scale out in parts, move stops to breakeven, let winners run with trailing stops, exit early if setup invalidates.',
+              title: 'Example of Good Entry',
+              content: 'A stock is at $100 (support level you\'ve watched). The overall trend is up. A bullish candle pattern appears. Volume is high. All these together = good entry.',
+              image: '📍',
+            },
+            {
+              title: 'What is a Good Exit?',
+              content: 'A good exit is selling at the right time - either taking your profit or cutting your loss before it gets worse. You should know your exit BEFORE you enter.',
               image: '🚪',
             },
             {
-              title: 'Predefined Exits',
-              content: 'Always know where you will exit (profit target or stop loss) before you enter the trade.',
-              image: '🎯',
+              title: 'Exits Protect You',
+              content: 'Take profit exits lock in your gains so you don\'t give them back. Stop loss exits protect you from bigger losses. Both are essential.',
+              image: '🛡️',
             },
             {
               title: 'Key Takeaway',
-              content: 'Confluence increases success probability. Always enter and exit according to your plan.',
+              content: 'Enter when multiple signals align (confluence). Exit according to your plan (profit target or stop loss). Never enter without knowing your exit.',
               image: '🎯',
             },
           ],
